@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+release/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.snap
+*.deb
+*.log
+.DS_Store
