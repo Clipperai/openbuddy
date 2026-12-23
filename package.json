@@ -27,7 +27,13 @@
       "dist/**/*",
       "src/renderer/**/*",
       "assets/**/*",
-      "package.json"
+      "package.json",
+      "!dist/win-unpacked/**/*",
+      "!dist/*.exe",
+      "!dist/*.7z",
+      "!dist/.icon-ico/**/*",
+      "!dist/builder-debug.yml",
+      "!dist/test/**/*"
     ],
     "win": {
       "target": "nsis",
