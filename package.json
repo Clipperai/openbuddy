@@ -1,0 +1,47 @@
+{
+  "name": "openbuddy",
+  "version": "1.0.1",
+  "description": "OpenBuddy — open-source AI teacher/buddy for Windows (screen-aware, voice, points at UI). Clean-room build, 100% free.",
+  "license": "MIT",
+  "author": "Nishant Chauhan",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "electron .",
+    "test": "node --test dist/test/*.test.js",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.0.0",
+    "typescript": "^5.7.0"
+  },
+  "build": {
+    "appId": "ai.openbuddy.app",
+    "productName": "OpenBuddy",
+    "files": [
+      "dist/**/*",
+      "src/renderer/**/*",
+      "assets/**/*",
+      "package.json",
+      "!dist/win-unpacked/**/*",
+      "!dist/*.exe",
+      "!dist/*.7z",
+      "!dist/.icon-ico/**/*",
+      "!dist/builder-debug.yml",
+      "!dist/test/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
